@@ -163,13 +163,13 @@ class _ListDetailsView extends StatelessWidget {
           }
 
           if (provider.items.isEmpty) {
-            return const Center(
+            return Center(
               child: Padding(
-                padding: EdgeInsets.all(24.0),
+                padding: const EdgeInsets.all(24.0),
                 child: Text(
                   'Sua lista está vazia.\nUse o botão + para adicionar produtos ou clique no ícone de copiar no topo para puxar de uma lista anterior.',
                   textAlign: TextAlign.center,
-                  style: TextStyle(color: Colors.black54),
+                  style: TextStyle(color: Theme.of(context).colorScheme.onSurface.withOpacity(0.54)),
                 ),
               ),
             );
@@ -197,10 +197,15 @@ class _ListDetailsView extends StatelessWidget {
                   Container(
                     width: double.infinity,
                     padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                    color: Colors.grey.shade200,
+                    color: Theme.of(context).brightness == Brightness.dark 
+                           ? Colors.grey.shade800 
+                           : Colors.grey.shade200,
                     child: Text(
                       category,
-                      style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.black87),
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold, 
+                        color: Theme.of(context).colorScheme.onSurface,
+                      ),
                     ),
                   ),
                   ...items.map((item) {
@@ -213,7 +218,9 @@ class _ListDetailsView extends StatelessWidget {
                         item.name,
                         style: TextStyle(
                           decoration: item.isChecked ? TextDecoration.lineThrough : null,
-                          color: item.isChecked ? Colors.black38 : Colors.black87,
+                          color: item.isChecked 
+                                 ? Theme.of(context).colorScheme.onSurface.withOpacity(0.38) 
+                                 : Theme.of(context).colorScheme.onSurface,
                         ),
                       ),
                       subtitle: item.aisleNumber.isNotEmpty

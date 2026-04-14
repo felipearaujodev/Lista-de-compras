@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../state/shopping_provider.dart';
+import '../state/theme_provider.dart';
 import 'list_details_page.dart';
 
 class HomePage extends StatelessWidget {
@@ -146,6 +147,19 @@ class HomePage extends StatelessWidget {
       appBar: AppBar(
         title: const Text('Minhas Compras'),
         leading: const Icon(Icons.shopping_cart),
+        actions: [
+          Consumer<ThemeProvider>(
+            builder: (context, themeProvider, child) {
+              final isDark = Theme.of(context).brightness == Brightness.dark;
+              return IconButton(
+                icon: Icon(isDark ? Icons.light_mode : Icons.dark_mode),
+                onPressed: () {
+                  themeProvider.toggleTheme(!isDark);
+                },
+              );
+            },
+          ),
+        ],
       ),
       body: Consumer<ShoppingProvider>(
         builder: (context, provider, child) {
